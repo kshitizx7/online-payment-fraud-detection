@@ -165,3 +165,8 @@ def predict(payload: PredictionInput, _model=Depends(require_model)):
 @app.get("/health")
 def health():
     return {"status": "ok", "model_loaded": model is not None}
+
+
+@app.get("/")
+def root():
+    return {"status": "ok", "service": "fraud-api"}
